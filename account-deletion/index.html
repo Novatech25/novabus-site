@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suppression de compte — NovaBus</title>
+  <meta name="description" content="Comment supprimer votre compte NovaBus et les données associées." />
+  <link rel="icon" href="../icons/favicon.png" />
+  <meta name="theme-color" content="#007AFF" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #F2F2F7;
+      color: #1C1C1E;
+      line-height: 1.7;
+    }
+    header {
+      background: #007AFF;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header a { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    header .logo { font-size: 24px; }
+    header .brand { font-size: 20px; font-weight: 800; color: #fff; }
+    header .back { font-size: 14px; color: rgba(255,255,255,0.85); margin-left: auto; text-decoration: none; }
+    header .back:hover { color: #fff; }
+    main {
+      max-width: 800px;
+      margin: 48px auto;
+      padding: 0 24px 80px;
+    }
+    h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
+    .updated { font-size: 14px; color: #636366; margin-bottom: 40px; }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 18px; font-weight: 700; color: #1C1C1E; margin-bottom: 10px; }
+    p { font-size: 15px; color: #3A3A3C; margin-bottom: 10px; }
+    ul, ol { list-style: none; padding: 0; }
+    ul li { font-size: 15px; color: #3A3A3C; padding: 3px 0 3px 20px; position: relative; }
+    ul li::before { content: "•"; position: absolute; left: 4px; color: #007AFF; }
+    ol { counter-reset: step; }
+    ol li { font-size: 15px; color: #3A3A3C; padding: 3px 0 3px 28px; position: relative; counter-increment: step; }
+    ol li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 6px;
+      width: 20px; height: 20px; border-radius: 10px;
+      background: #007AFF; color: #fff;
+      font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+    }
+    a { color: #007AFF; }
+    .callout {
+      background: #fff;
+      border-left: 4px solid #007AFF;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .callout.warn { border-left-color: #FF3B30; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; font-size: 14px; padding: 10px 14px; border-bottom: 1px solid #E5E5EA; }
+    th { background: #EFEFF4; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #636366;
+      padding: 32px 24px;
+      border-top: 1px solid #E5E5EA;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../">
+      <span class="logo">🚌</span>
+      <span class="brand">NovaBus</span>
+    </a>
+    <a class="back" href="../">← Accueil</a>
+  </header>
+
+  <main>
+    <h1>Suppression de votre compte</h1>
+    <p class="updated">Développeur : Novatech — Application : NovaBus</p>
+
+    <section>
+      <h2>1. Supprimer votre compte depuis l'application</h2>
+      <p>La suppression est disponible directement dans NovaBus, sans avoir à nous contacter :</p>
+      <ol>
+        <li>Ouvrez NovaBus et connectez-vous à votre compte.</li>
+        <li>Allez dans l'onglet <strong>Profil</strong>.</li>
+        <li>Touchez <strong>Mes données</strong>.</li>
+        <li>Touchez <strong>Supprimer mon compte</strong>, puis confirmez.</li>
+      </ol>
+      <div class="callout warn">
+        <p style="margin:0"><strong>Cette action est irréversible.</strong> Une fois confirmée, votre compte et vos données sont supprimés immédiatement et ne peuvent pas être restaurés.</p>
+      </div>
+      <p>Avant de supprimer, vous pouvez exporter vos données au format JSON depuis ce même écran.</p>
+    </section>
+
+    <section>
+      <h2>2. Demander la suppression sans passer par l'application</h2>
+      <p>Si vous n'avez plus accès à l'application ou à votre compte, écrivez à
+        <a href="mailto:novatech2109@gmail.com?subject=Demande%20de%20suppression%20de%20compte">novatech2109@gmail.com</a>
+        depuis l'adresse e-mail associée à votre compte, avec pour objet
+        « Demande de suppression de compte ».</p>
+      <p>Nous vérifions votre identité puis traitons la demande sous <strong>30 jours</strong> maximum.</p>
+    </section>
+
+    <section>
+      <h2>3. Données supprimées et données conservées</h2>
+      <table>
+        <tr>
+          <th>Donnée</th>
+          <th>Traitement</th>
+        </tr>
+        <tr>
+          <td>Compte et identifiants de connexion</td>
+          <td>Supprimés immédiatement</td>
+        </tr>
+        <tr>
+          <td>Profil (nom, téléphone, e-mail)</td>
+          <td>Supprimé immédiatement</td>
+        </tr>
+        <tr>
+          <td>Réservations et billets</td>
+          <td>Supprimés immédiatement</td>
+        </tr>
+        <tr>
+          <td>Notifications</td>
+          <td>Supprimées immédiatement</td>
+        </tr>
+        <tr>
+          <td>Positions GPS (comptes chauffeur et scanner uniquement)</td>
+          <td>Supprimées immédiatement</td>
+        </tr>
+        <tr>
+          <td>Écritures comptables liées aux paiements</td>
+          <td>Conservées de façon anonymisée pendant la durée légale de conservation applicable aux pièces comptables, sans lien avec votre identité</td>
+        </tr>
+      </table>
+      <div class="callout">
+        <p style="margin:0">Les données de localisation ne concernent que les comptes <strong>chauffeur</strong> et <strong>scanner</strong>, pendant un voyage actif. Les comptes passagers ne transmettent aucune position.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Nous contacter</h2>
+      <ul>
+        <li>E-mail : <a href="mailto:novatech2109@gmail.com">novatech2109@gmail.com</a></li>
+        <li>Politique de confidentialité : <a href="../privacy-policy/">Consulter</a></li>
+        <li>Conditions d'utilisation : <a href="../terms/">Consulter</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 NovaBus — Novatech. Tous droits réservés.
+  </footer>
+</body>
+</html>
