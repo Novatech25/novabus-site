@@ -8,6 +8,12 @@
        réécrit simplement le chemin de la feuille de style en relatif.
 
    Ne jamais dupliquer ces règles dans une page : modifier ici uniquement.
+
+   Après modification :
+     · republier le site avec ./scripts/publish-public-site.sh ;
+     · incrémenter CACHE_VERSION dans web/service-worker.js — la stratégie
+       « cache first » y sert les .css/.js depuis le cache versionné, donc sans
+       ce changement les visiteurs déjà installés gardent l'ancien habillage.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
