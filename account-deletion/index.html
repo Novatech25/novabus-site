@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Suppression de compte — NovaBus</title>
   <meta name="description" content="Comment supprimer votre compte NovaBus, depuis l'application ou par e-mail, et ce qu'il advient de vos données." />
   <meta name="theme-color" content="#0A63E4" />
@@ -27,7 +27,11 @@
         </span>
         <span class="brand-text"><strong>NovaBus</strong><small>par Novatech</small></span>
       </a>
-      <nav class="site-nav" aria-label="Navigation principale">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu de navigation">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a href="../privacy-policy/">Confidentialité</a>
         <a href="../terms/">CGU</a>
         <a href="../account-deletion/" aria-current="page">Suppression de compte</a>

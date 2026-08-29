@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Réservation de billets de bus — NovaBus</title>
   <meta name="description" content="NovaBus — réservation de billets de bus et gestion de flotte au Mali et dans la sous-région ouest-africaine." />
   <meta name="theme-color" content="#0A63E4" />
@@ -21,7 +21,11 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3.5" /><path d="M4 10h16M12 3v7M7.5 14.2h.01M16.5 14.2h.01" /><circle cx="7.8" cy="20" r="1.4" /><circle cx="16.2" cy="20" r="1.4" /></svg></span>
         <span class="brand-text"><strong>NovaBus</strong><small>par Novatech</small></span>
       </a>
-      <nav class="site-nav" aria-label="Navigation principale">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu de navigation">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a href="./privacy-policy/">Confidentialité</a>
         <a href="./terms/">CGU</a>
         <a href="./account-deletion/">Suppression de compte</a>
@@ -32,19 +36,21 @@
 
   <main id="contenu">
     <section class="hero">
-      <div class="wrap hero-inner">
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Bamako, Mali</span>
-        <h1>Le billet de bus,<br /><span class="accent">réservé en quelques minutes.</span></h1>
-        <p class="lede">NovaBus met en relation les voyageurs et les compagnies de transport du Mali et de la sous-région : recherche de trajet, choix du siège, paiement mobile money et billet à QR code présenté à l'embarquement.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="./help/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17.3h.01" /></svg> Centre d'aide</a>
-          <a class="btn btn-on-dark" href="./privacy-policy/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg> Politique de confidentialité</a>
+      <div class="wrap">
+        <div class="hero-inner">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Bamako, Mali</span>
+          <h1>Le billet de bus,<br /><span class="accent">réservé en quelques minutes.</span></h1>
+          <p class="lede">NovaBus met en relation les voyageurs et les compagnies de transport du Mali et de la sous-région : recherche de trajet, choix du siège, paiement mobile money et billet à QR code présenté à l'embarquement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="./help/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" /><path d="M12 17.3h.01" /></svg> Centre d'aide</a>
+            <a class="btn btn-on-dark" href="./privacy-policy/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg> Politique de confidentialité</a>
+          </div>
+          <dl class="hero-stats">
+            <div class="hero-stat"><dt>Plateformes</dt><dd>iOS, Android et web</dd></div>
+            <div class="hero-stat"><dt>Couverture</dt><dd>Mali et 25 pays voisins</dd></div>
+            <div class="hero-stat"><dt>Paiement</dt><dd>Mobile money, carte, espèces</dd></div>
+          </dl>
         </div>
-        <dl class="hero-stats">
-          <div class="hero-stat"><dt>Plateformes</dt><dd>iOS, Android et web</dd></div>
-          <div class="hero-stat"><dt>Couverture</dt><dd>Mali et 25 pays voisins</dd></div>
-          <div class="hero-stat"><dt>Paiement</dt><dd>Mobile money, carte, espèces</dd></div>
-        </dl>
       </div>
     </section>
 

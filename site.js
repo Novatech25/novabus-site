@@ -28,6 +28,48 @@
     });
   }
 
+  /* Menu compact (< 768 px). Le panneau est masqué par CSS tant qu'il ne porte
+     pas .is-open : sans ce script il reste fermé, et les mêmes liens restent
+     accessibles dans le pied de page. */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    /* Suivre un lien ferme le panneau : sur une ancre interne la page ne change
+       pas, il resterait ouvert par-dessus la section visée. */
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest && event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    /* Au-dessus de 768 px le panneau redevient une barre horizontale : laisser
+       aria-expanded à « true » y décrirait un état qui n'existe plus. */
+    var wide = window.matchMedia('(min-width: 768px)');
+    var onWidthChange = function () { if (wide.matches) setOpen(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWidthChange);
+    else if (wide.addListener) wide.addListener(onWidthChange);
+  }
+
   /* Sommaire : met en évidence la section en cours de lecture. */
   var list = document.querySelector('.toc-list');
   var links = list
@@ -72,7 +114,10 @@
         });
         highlight();
       },
-      { rootMargin: '-88px 0px -62% 0px', threshold: 0 }
+      /* Marge haute calée sur l'en-tête réel : il mesure 68 px en desktop et
+         60 px sous 768 px, une valeur figée décalerait la surbrillance. */
+      { rootMargin: '-' + ((header ? header.offsetHeight : 68) + 20) + 'px 0px -62% 0px',
+        threshold: 0 }
     );
 
     targets.forEach(function (section) { observer.observe(section); });

@@ -51,6 +51,7 @@
   --ok:         #06744A;
   --ok-soft:    #E8F6EF;
 
+  --scroll-shade: rgba(11, 21, 35, .13);
   --shadow-sm: 0 1px 2px rgba(11, 21, 35, .05);
   --shadow-md: 0 12px 28px -14px rgba(11, 21, 35, .22), 0 2px 6px rgba(11, 21, 35, .04);
   --shadow-lg: 0 32px 64px -32px rgba(11, 21, 35, .38), 0 4px 12px rgba(11, 21, 35, .05);
@@ -61,9 +62,22 @@
   --r-lg: 20px;
   --r-xl: 28px;
 
+  /* Échelle de points de rupture, employée telle quelle dans tout le fichier :
+       < 768 px   téléphone — navigation repliée dans un panneau
+       ≥ 768 px   tablette portrait — barre de navigation complète
+       ≥ 1024 px  tablette paysage et desktop — sommaire collant en colonne
+       ≥ 1180 px  desktop large — largeur de page atteinte, grilles à 4 colonnes
+     --header-h doit rester la hauteur réelle de la barre collante (60 px sous 768 px,
+     68 px au-dessus) : les ancres se calent dessus via --header-total, sinon un titre
+     visé par un lien interne se retrouve masqué sous la barre. */
   --wrap: 1180px;
   --prose: 760px;
   --header-h: 68px;
+  /* Hauteur occupée à l'écran par l'en-tête, zone sûre comprise : en PWA installée
+     la page passe sous la barre d'état, et une ancre calée sur --header-h seul
+     arriverait trop haut. */
+  --header-total: calc(var(--header-h) + env(safe-area-inset-top));
+  --gutter: clamp(18px, 4vw, 40px);
 
   --header-bg: rgba(255, 255, 255, .78);
   --hero-tint: linear-gradient(180deg, #EDF3FE 0%, var(--bg) 100%);
@@ -93,6 +107,7 @@
     --ok:         #5FD6A4;
     --ok-soft:    #0C241A;
 
+    --scroll-shade: rgba(0, 0, 0, .6);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
     --shadow-md: 0 14px 30px -16px rgba(0, 0, 0, .8);
     --shadow-lg: 0 34px 66px -34px rgba(0, 0, 0, .9);
@@ -113,7 +128,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 24px);
+  scroll-padding-top: calc(var(--header-total) + 24px);
 }
 
 body {
@@ -148,7 +163,10 @@ strong, b { color: var(--ink); font-weight: 650; }
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding-inline: clamp(18px, 4vw, 40px);
+  /* max() avec la zone sûre : un iPhone tourné en paysage mord de plusieurs dizaines
+     de pixels sur le bord gauche ou droit avec son encoche. */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .skip {
@@ -178,6 +196,9 @@ strong, b { color: var(--ink); font-weight: 650; }
   position: sticky;
   top: 0;
   z-index: 50;
+  /* En PWA installée, la page passe sous la barre d'état (viewport-fit=cover) :
+     l'en-tête doit s'en écarter. En navigateur l'inset vaut zéro. */
+  padding-top: env(safe-area-inset-top);
   background: var(--header-bg);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   backdrop-filter: saturate(180%) blur(18px);
@@ -260,10 +281,70 @@ strong, b { color: var(--ink); font-weight: 650; }
 }
 .site-nav .nav-cta:hover { color: #fff; filter: brightness(1.06); }
 
-@media (max-width: 720px) {
-  .header-inner { flex-wrap: wrap; padding-block: 12px; gap: 10px; }
-  .site-nav { width: 100%; order: 3; }
-  .brand-text small { display: none; }
+/* Bouton de menu : n'existe que sous 768 px, où les quatre entrées ne tiennent
+   plus sur une ligne à côté de la marque. */
+.nav-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease;
+}
+.nav-toggle:hover { color: var(--brand); border-color: var(--brand); }
+.nav-toggle svg { width: 21px; height: 21px; }
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded='true'] { color: var(--brand); border-color: var(--brand); }
+.nav-toggle[aria-expanded='true'] .icon-open { display: none; }
+.nav-toggle[aria-expanded='true'] .icon-close { display: block; }
+
+@media (max-width: 767.98px) {
+  /* L'en-tête reste sur une seule ligne : sa hauteur demeure prévisible, donc les
+     ancres continuent d'arriver au bon endroit. */
+  :root { --header-h: 60px; }
+
+  .nav-toggle { display: inline-flex; }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: max(var(--gutter), env(safe-area-inset-left));
+    right: max(var(--gutter), env(safe-area-inset-right));
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 8px;
+    overflow-x: visible;
+    overflow-y: auto;
+    max-height: calc(100vh - var(--header-total) - 24px);
+    max-height: calc(100dvh - var(--header-total) - 24px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-lg);
+  }
+  /* Sans script, le panneau reste fermé : les mêmes liens sont repris en pied de
+     page, la navigation n'est donc jamais perdue. */
+  .site-nav.is-open { display: flex; }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    font-size: 15.5px;
+    white-space: normal;
+  }
+  .site-nav .nav-cta { margin-left: 0; margin-top: 4px; justify-content: center; }
 }
 
 /* --------------------------------------------------------------------------
@@ -298,6 +379,9 @@ strong, b { color: var(--ink); font-weight: 650; }
   mask-image: radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
 }
 
+/* Imbriqué dans .wrap, jamais fusionné avec lui : porter le plafond de 820 px sur
+   l'élément .wrap lui-même le recentrerait dans la fenêtre, et le héros ne serait
+   plus aligné sur la marque, les titres de section ni le pied de page. */
 .hero-inner { max-width: 820px; }
 
 .eyebrow {
@@ -355,7 +439,7 @@ strong, b { color: var(--ink); font-weight: 650; }
   margin-top: clamp(40px, 6vw, 62px);
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
 }
 .hero-stat {
   padding: 18px 20px;
@@ -435,8 +519,12 @@ strong, b { color: var(--ink); font-weight: 650; }
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
-  line-height: 1;
-  padding: 14px 22px;
+  /* line-height supérieur à 1 : un libellé qui passe sur deux lignes sur un petit
+     écran reste lisible, et la hauteur atteint les 44 px tactiles. */
+  line-height: 1.2;
+  max-width: 100%;
+  text-align: center;
+  padding: 13px 22px;
   border-radius: var(--r-md);
   border: 1px solid transparent;
   cursor: pointer;
@@ -474,7 +562,10 @@ strong, b { color: var(--ink); font-weight: 650; }
    6. Mise en page « document »
    -------------------------------------------------------------------------- */
 .doc {
-  padding: clamp(34px, 5vw, 64px) 0 clamp(56px, 8vw, 96px);
+  /* padding-block, jamais le raccourci : .doc partage son élément avec .wrap, et un
+     « padding: … 0 … » remettrait les gouttières latérales à zéro — le texte viendrait
+     alors coller aux bords de l'écran entre 768 et 1180 px. */
+  padding-block: clamp(34px, 5vw, 64px) clamp(56px, 8vw, 96px);
   display: grid;
   gap: clamp(26px, 3vw, 52px);
   grid-template-columns: minmax(0, 1fr);
@@ -529,8 +620,8 @@ strong, b { color: var(--ink); font-weight: 650; }
 @media (min-width: 1024px) {
   .toc {
     position: sticky;
-    top: calc(var(--header-h) + 28px);
-    max-height: calc(100vh - var(--header-h) - 56px);
+    top: calc(var(--header-total) + 28px);
+    max-height: calc(100vh - var(--header-total) - 56px);
     overflow-y: auto;
   }
   .toc-list {
@@ -563,9 +654,9 @@ strong, b { color: var(--ink); font-weight: 650; }
 /* --------------------------------------------------------------------------
    7. Typographie du corps de texte
    -------------------------------------------------------------------------- */
-.prose { min-width: 0; max-width: var(--prose); }
+.prose { min-width: 0; max-width: var(--prose); overflow-wrap: break-word; }
 
-.prose section { scroll-margin-top: calc(var(--header-h) + 22px); }
+.prose section { scroll-margin-top: calc(var(--header-total) + 22px); }
 .prose section + section {
   margin-top: clamp(30px, 4vw, 46px);
   padding-top: clamp(30px, 4vw, 46px);
@@ -676,11 +767,21 @@ strong, b { color: var(--ink); font-weight: 650; }
 .table-wrap {
   margin: 22px 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: var(--surface);
   box-shadow: var(--shadow-sm);
   -webkit-overflow-scrolling: touch;
+  /* Ombres de défilement : les deux premiers calques suivent le contenu (local) et
+     masquent les deux suivants, collés aux bords (scroll). Un tableau plus large que
+     l'écran signale ainsi qu'il se fait défiler — sans script, et sans rien ajouter
+     au balisage des pages légales. */
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left center / 44px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right center / 44px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shade), transparent) left center / 15px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shade), transparent) right center / 15px 100% no-repeat scroll,
+    var(--surface);
 }
 .prose table {
   width: 100%;
@@ -861,7 +962,12 @@ a.card:hover .card-link svg { transform: translateX(3px); }
   color: var(--ink-4);
   margin-bottom: 8px;
 }
-.contact-item dd { font-size: 15.5px; color: var(--ink); line-height: 1.55; }
+.contact-item dd {
+  font-size: 15.5px; color: var(--ink); line-height: 1.55;
+  /* Une adresse e-mail ne se coupe pas toute seule : sur une colonne étroite elle
+     déborderait de la carte. */
+  overflow-wrap: break-word;
+}
 .contact-item dd + dd { margin-top: 3px; }
 .contact-item .hint { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; display: block; }
 
@@ -910,6 +1016,7 @@ a.card:hover .card-link svg { transform: translateX(3px); }
   padding: 0 22px 21px;
   color: var(--ink-2);
   font-size: 15.5px;
+  overflow-wrap: break-word;
 }
 .faq-body p + p { margin-top: 10px; }
 
@@ -971,7 +1078,7 @@ a.card:hover .card-link svg { transform: translateX(3px); }
   gap: 34px;
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 720px) {
+@media (min-width: 768px) {
   .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 44px; }
 }
 
@@ -996,6 +1103,7 @@ a.card:hover .card-link svg { transform: translateX(3px); }
   font-size: 14.5px;
   color: var(--ink-3);
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 .footer-col a:hover { color: var(--brand); text-decoration: none; }
 
@@ -1019,8 +1127,8 @@ a.card:hover .card-link svg { transform: translateX(3px); }
    -------------------------------------------------------------------------- */
 .to-top {
   position: fixed;
-  right: clamp(16px, 3vw, 28px);
-  bottom: clamp(16px, 3vw, 28px);
+  right: max(clamp(16px, 3vw, 28px), env(safe-area-inset-right));
+  bottom: max(clamp(16px, 3vw, 28px), env(safe-area-inset-bottom));
   z-index: 40;
   width: 44px; height: 44px;
   border-radius: 50%;
@@ -1046,7 +1154,82 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 main { flex: 1 0 auto; }
 
 /* --------------------------------------------------------------------------
-   16. Accessibilité — animations réduites
+   16. Adaptation aux écrans
+
+   Les règles précédentes sont écrites pour le cas courant ; celles-ci corrigent
+   ce que la mise en page automatique rate à des largeurs précises. Elles restent
+   groupées ici pour qu'un changement de gabarit se relise d'un seul tenant.
+   -------------------------------------------------------------------------- */
+
+/* 16a. Petits téléphones (< 400 px) — récupérer de la largeur et de la hauteur */
+@media (max-width: 399.98px) {
+  .brand-text small { display: none; }
+  .hero-stat { padding: 15px 17px; }
+  .hero-stat dd { font-size: 16.5px; }
+  .card { padding: 22px; }
+  .contact-item { padding: 18px 19px; }
+  .faq-item summary { padding: 17px 50px 17px 18px; font-size: 15.5px; }
+  .faq-body { padding: 0 18px 19px; }
+  .cta-band { border-radius: var(--r-lg); }
+  .prose table { min-width: 380px; }
+}
+
+/* 16b. Deux boutons côte à côte deviennent illisibles sous 480 px : ils prennent
+   toute la largeur plutôt que de se rétrécir au point de couper leur libellé. */
+@media (max-width: 479.98px) {
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { width: 100%; }
+}
+
+/* 16c. Grilles dont le nombre de cartes est connu.
+   `auto-fit` place 3 colonnes entre 1024 et 1180 px : une grille de quatre cartes
+   s'y termine alors par une carte orpheline étirée sur toute la largeur. Deux
+   colonnes égales se lisent mieux à ces largeurs. Les navigateurs sans `:has()`
+   conservent le comportement `auto-fit`, qui reste correct. */
+@media (min-width: 768px) and (max-width: 1179.98px) {
+  .cards:has(> :nth-child(4):last-child),
+  .contact-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 16d. Tablette portrait — le sommaire est encore une rangée de puces et la
+   colonne de texte est seule : centrer les deux évite un large vide à droite. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .doc { justify-items: center; }
+  .doc > .toc, .doc > .prose { width: 100%; max-width: var(--prose); }
+}
+
+/* 16e. Pointeur tactile — cibles d'au moins 40 px, y compris sur une tablette
+   large où la mise en page est celle du desktop. */
+@media (pointer: coarse) {
+  .toc-list a { padding-block: 11px; }
+  .footer-col ul { gap: 2px; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 40px; }
+  .card-link { min-height: 40px; }
+  .crumbs { gap: 10px; font-size: 14px; }
+}
+
+/* 16f. Paysage court — un téléphone tourné n'offre plus que ~360 px de hauteur :
+   un en-tête collant et des sections aérées y consomment tout l'écran. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .site-header { position: relative; }
+  .hero { padding-block: 40px 34px; }
+  .hero-stats { margin-top: 26px; }
+  .page-hero { padding-block: 26px 22px; }
+  .band { padding-block: 40px; }
+  .doc { padding-block: 26px 40px; }
+  .site-nav { max-height: calc(100vh - 84px); }
+}
+
+/* 16g. Grands écrans — au-delà de 1500 px, 1180 px de contenu laissent des marges
+   démesurées. */
+@media (min-width: 1500px) {
+  :root { --wrap: 1280px; }
+}
+
+/* --------------------------------------------------------------------------
+   17. Accessibilité — animations réduites
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1059,10 +1242,10 @@ main { flex: 1 0 auto; }
 }
 
 /* --------------------------------------------------------------------------
-   17. Impression — les documents légaux doivent rester lisibles sur papier
+   18. Impression — les documents légaux doivent rester lisibles sur papier
    -------------------------------------------------------------------------- */
 @media print {
-  .site-header, .site-footer, .toc, .to-top, .skip,
+  .site-header, .site-footer, .toc, .to-top, .skip, .nav-toggle,
   .hero-actions, .cta-band, .meta-row .pill-accent { display: none !important; }
 
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.55; }
