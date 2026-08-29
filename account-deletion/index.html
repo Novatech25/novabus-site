@@ -4,159 +4,225 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Suppression de compte — NovaBus</title>
-  <meta name="description" content="Comment supprimer votre compte NovaBus et les données associées." />
+  <meta name="description" content="Comment supprimer votre compte NovaBus, depuis l'application ou par e-mail, et ce qu'il advient de vos données." />
+  <meta name="theme-color" content="#0A63E4" />
   <link rel="icon" href="../icons/favicon.png" />
-  <meta name="theme-color" content="#007AFF" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: #F2F2F7;
-      color: #1C1C1E;
-      line-height: 1.7;
-    }
-    header {
-      background: #007AFF;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    header a { text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    header .logo { font-size: 24px; }
-    header .brand { font-size: 20px; font-weight: 800; color: #fff; }
-    header .back { font-size: 14px; color: rgba(255,255,255,0.85); margin-left: auto; text-decoration: none; }
-    header .back:hover { color: #fff; }
-    main {
-      max-width: 800px;
-      margin: 48px auto;
-      padding: 0 24px 80px;
-    }
-    h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
-    .updated { font-size: 14px; color: #636366; margin-bottom: 40px; }
-    section { margin-bottom: 36px; }
-    h2 { font-size: 18px; font-weight: 700; color: #1C1C1E; margin-bottom: 10px; }
-    p { font-size: 15px; color: #3A3A3C; margin-bottom: 10px; }
-    ul, ol { list-style: none; padding: 0; }
-    ul li { font-size: 15px; color: #3A3A3C; padding: 3px 0 3px 20px; position: relative; }
-    ul li::before { content: "•"; position: absolute; left: 4px; color: #007AFF; }
-    ol { counter-reset: step; }
-    ol li { font-size: 15px; color: #3A3A3C; padding: 3px 0 3px 28px; position: relative; counter-increment: step; }
-    ol li::before {
-      content: counter(step);
-      position: absolute; left: 0; top: 6px;
-      width: 20px; height: 20px; border-radius: 10px;
-      background: #007AFF; color: #fff;
-      font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
-    }
-    a { color: #007AFF; }
-    .callout {
-      background: #fff;
-      border-left: 4px solid #007AFF;
-      border-radius: 8px;
-      padding: 16px 20px;
-      margin: 16px 0;
-    }
-    .callout.warn { border-left-color: #FF3B30; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; border-radius: 8px; overflow: hidden; }
-    th, td { text-align: left; font-size: 14px; padding: 10px 14px; border-bottom: 1px solid #E5E5EA; }
-    th { background: #EFEFF4; font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #636366;
-      padding: 32px 24px;
-      border-top: 1px solid #E5E5EA;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../site.css" />
 </head>
 <body>
-  <header>
-    <a href="../">
-      <span class="logo">🚌</span>
-      <span class="brand">NovaBus</span>
-    </a>
-    <a class="back" href="../">← Accueil</a>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="15" rx="3.5" />
+            <path d="M4 10h16M12 3v7M7.5 14.2h.01M16.5 14.2h.01" />
+            <circle cx="7.8" cy="20" r="1.4" /><circle cx="16.2" cy="20" r="1.4" />
+          </svg>
+        </span>
+        <span class="brand-text"><strong>NovaBus</strong><small>par Novatech</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../privacy-policy/">Confidentialité</a>
+        <a href="../terms/">CGU</a>
+        <a href="../account-deletion/" aria-current="page">Suppression de compte</a>
+        <a class="nav-cta" href="../help/">Aide</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>Suppression de votre compte</h1>
-    <p class="updated">Développeur : Novatech — Application : NovaBus</p>
-
-    <section>
-      <h2>1. Supprimer votre compte depuis l'application</h2>
-      <p>La suppression est disponible directement dans NovaBus, sans avoir à nous contacter :</p>
-      <ol>
-        <li>Ouvrez NovaBus et connectez-vous à votre compte.</li>
-        <li>Allez dans l'onglet <strong>Profil</strong>.</li>
-        <li>Touchez <strong>Mes données</strong>.</li>
-        <li>Touchez <strong>Supprimer mon compte</strong>, puis confirmez.</li>
-      </ol>
-      <div class="callout warn">
-        <p style="margin:0"><strong>Cette action est irréversible.</strong> Une fois confirmée, votre compte et vos données sont supprimés immédiatement et ne peuvent pas être restaurés.</p>
+  <main id="contenu">
+    <div class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+          <a href="../">Accueil</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          <span aria-current="page">Suppression de compte</span>
+        </nav>
+        <h1>Suppression de votre compte</h1>
+        <p class="lede">Vous pouvez supprimer votre compte NovaBus vous-même, en quatre étapes depuis l'application, ou par simple e-mail si vous n'y avez plus accès. Cette page détaille les deux voies et ce qu'il advient de chaque donnée.</p>
+        <div class="meta-row">
+          <span class="pill pill-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="m8 12 3 3 5-6" /></svg>
+            Développeur : Novatech
+          </span>
+          <span class="pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3" /><path d="M10.5 18.5h3" /></svg>
+            Application : NovaBus
+          </span>
+        </div>
       </div>
-      <p>Avant de supprimer, vous pouvez exporter vos données au format JSON depuis ce même écran.</p>
-    </section>
+    </div>
 
-    <section>
-      <h2>2. Demander la suppression sans passer par l'application</h2>
-      <p>Si vous n'avez plus accès à l'application ou à votre compte, écrivez à
-        <a href="mailto:novatech2109@gmail.com?subject=Demande%20de%20suppression%20de%20compte">novatech2109@gmail.com</a>
-        depuis l'adresse e-mail associée à votre compte, avec pour objet
-        « Demande de suppression de compte ».</p>
-      <p>Nous vérifions votre identité puis traitons la demande sous <strong>30 jours</strong> maximum.</p>
-    </section>
+    <div class="wrap doc">
+      <nav class="toc" aria-labelledby="sommaire">
+        <p class="toc-title" id="sommaire">Sommaire</p>
+        <ul class="toc-list">
+          <li><a href="#depuis-lapp">1. Depuis l'application</a></li>
+          <li><a href="#par-email">2. Par e-mail</a></li>
+          <li><a href="#donnees">3. Données supprimées et conservées</a></li>
+          <li><a href="#contact">4. Nous contacter</a></li>
+        </ul>
+      </nav>
 
-    <section>
-      <h2>3. Données supprimées et données conservées</h2>
-      <table>
-        <tr>
-          <th>Donnée</th>
-          <th>Traitement</th>
-        </tr>
-        <tr>
-          <td>Compte et identifiants de connexion</td>
-          <td>Supprimés immédiatement</td>
-        </tr>
-        <tr>
-          <td>Profil (nom, téléphone, e-mail)</td>
-          <td>Supprimé immédiatement</td>
-        </tr>
-        <tr>
-          <td>Réservations et billets</td>
-          <td>Supprimés immédiatement</td>
-        </tr>
-        <tr>
-          <td>Notifications</td>
-          <td>Supprimées immédiatement</td>
-        </tr>
-        <tr>
-          <td>Positions GPS (comptes chauffeur et scanner uniquement)</td>
-          <td>Supprimées immédiatement</td>
-        </tr>
-        <tr>
-          <td>Écritures comptables liées aux paiements</td>
-          <td>Conservées de façon anonymisée pendant la durée légale de conservation applicable aux pièces comptables, sans lien avec votre identité</td>
-        </tr>
-      </table>
-      <div class="callout">
-        <p style="margin:0">Les données de localisation ne concernent que les comptes <strong>chauffeur</strong> et <strong>scanner</strong>, pendant un voyage actif. Les comptes passagers ne transmettent aucune position.</p>
-      </div>
-    </section>
+      <article class="prose">
+        <section id="depuis-lapp">
+          <h2><span class="num">1</span>Supprimer votre compte depuis l'application</h2>
+          <p>La suppression est disponible directement dans NovaBus, sans avoir à nous contacter :</p>
+          <ol class="steps">
+            <li>Ouvrez NovaBus et connectez-vous à votre compte.</li>
+            <li>Allez dans l'onglet <strong>Profil</strong>.</li>
+            <li>Touchez <strong>Mes données</strong>.</li>
+            <li>Touchez <strong>Supprimer mon compte</strong>, puis confirmez.</li>
+          </ol>
 
-    <section>
-      <h2>4. Nous contacter</h2>
-      <ul>
-        <li>E-mail : <a href="mailto:novatech2109@gmail.com">novatech2109@gmail.com</a></li>
-        <li>Politique de confidentialité : <a href="../privacy-policy/">Consulter</a></li>
-        <li>Conditions d'utilisation : <a href="../terms/">Consulter</a></li>
-      </ul>
-    </section>
+          <div class="callout callout-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4.5M12 17.2h.01" /></svg>
+            <div class="callout-body">
+              <p class="callout-title">Cette action est irréversible.</p>
+              <p>Une fois confirmée, votre compte et vos données sont supprimés immédiatement et ne peuvent pas être restaurés.</p>
+            </div>
+          </div>
+
+          <p>Avant de supprimer, vous pouvez exporter vos données au format JSON depuis ce même écran.</p>
+        </section>
+
+        <section id="par-email">
+          <h2><span class="num">2</span>Demander la suppression sans passer par l'application</h2>
+          <p>Si vous n'avez plus accès à l'application ou à votre compte, écrivez-nous depuis l'adresse e-mail associée à votre compte, avec pour objet « Demande de suppression de compte ».</p>
+          <p class="btn-row">
+            <a class="btn btn-primary" href="mailto:novatech2109@gmail.com?subject=Demande%20de%20suppression%20de%20compte">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
+              Demander la suppression par e-mail
+            </a>
+          </p>
+          <p>Nous vérifions votre identité puis traitons la demande sous <strong>30 jours</strong> maximum.</p>
+        </section>
+
+        <section id="donnees">
+          <h2><span class="num">3</span>Données supprimées et données conservées</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Donnée</th><th scope="col">Traitement</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Compte et identifiants de connexion</td>
+                  <td><span class="tag tag-del">Supprimés immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Profil (nom, téléphone, e-mail)</td>
+                  <td><span class="tag tag-del">Supprimé immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Réservations et billets</td>
+                  <td><span class="tag tag-del">Supprimés immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Notifications</td>
+                  <td><span class="tag tag-del">Supprimées immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Positions GPS (comptes chauffeur et scanner uniquement)</td>
+                  <td><span class="tag tag-del">Supprimées immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Écritures comptables liées aux paiements</td>
+                  <td>
+                    <span class="tag tag-keep">Conservées, anonymisées</span>
+                    <p class="cell-note">Conservées de façon anonymisée pendant la durée légale de conservation applicable aux pièces comptables, sans lien avec votre identité.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+            <div class="callout-body">
+              <p>Les données de localisation ne concernent que les comptes <strong>chauffeur</strong> et <strong>scanner</strong>, pendant un voyage actif. Les comptes passagers ne transmettent aucune position.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h2><span class="num">4</span>Nous contacter</h2>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <dl>
+                <dt>E-mail</dt>
+                <dd><a href="mailto:novatech2109@gmail.com">novatech2109@gmail.com</a></dd>
+                <dd class="hint">Réponse sous 30 jours maximum</dd>
+              </dl>
+            </div>
+            <div class="contact-item">
+              <dl>
+                <dt>Documents liés</dt>
+                <dd><a href="../privacy-policy/">Politique de confidentialité</a></dd>
+                <dd><a href="../terms/">Conditions d'utilisation</a></dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    © 2026 NovaBus — Novatech. Tous droits réservés.
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="15" rx="3.5" />
+                <path d="M4 10h16M12 3v7M7.5 14.2h.01M16.5 14.2h.01" />
+                <circle cx="7.8" cy="20" r="1.4" /><circle cx="16.2" cy="20" r="1.4" />
+              </svg>
+            </span>
+            <span class="brand-text"><strong>NovaBus</strong><small>par Novatech</small></span>
+          </a>
+          <p>Réservation de billets de bus et gestion de flotte au Mali et dans la sous-région. Application iOS, Android et web.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Documents</h2>
+          <ul>
+            <li><a href="../privacy-policy/">Politique de confidentialité</a></li>
+            <li><a href="../terms/">Conditions d'utilisation</a></li>
+            <li><a href="../account-deletion/">Suppression de compte</a></li>
+            <li><a href="../help/">Centre d'aide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:novatech2109@gmail.com">novatech2109@gmail.com</a></li>
+            <li><a href="tel:+22374902099">+223 74 90 20 99</a></li>
+            <li><a href="tel:+22378070778">+223 78 07 07 78</a></li>
+            <li><span>Lun – Sam · 07h00 – 20h00</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NovaBus — Novatech. Tous droits réservés.</span>
+        <span class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          Bamako, Mali
+        </span>
+      </div>
+    </div>
   </footer>
+
+  <button class="to-top" type="button" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+
+  <script src="../site.js" defer></script>
 </body>
 </html>

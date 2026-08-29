@@ -18,9 +18,9 @@ sans installer l'application.
 ## Ne pas modifier ces fichiers à la main
 
 Le contenu est **généré** depuis le dépôt applicatif NovaBus
-(`web/*.html` + `scripts/build-public-site.js`) et publié par
-`scripts/publish-public-site.sh`. Toute correction doit être faite là-bas,
-sinon elle sera écrasée à la publication suivante.
+(`web/*.html`, `web/site.css`, `web/site.js` + `scripts/build-public-site.js`)
+et publié par `scripts/publish-public-site.sh`. Toute correction doit être faite
+là-bas, sinon elle sera écrasée à la publication suivante.
 
 ## Contact
 
