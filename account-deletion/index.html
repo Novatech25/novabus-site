@@ -77,23 +77,31 @@
       <article class="prose">
         <section id="depuis-lapp">
           <h2><span class="num">1</span>Supprimer votre compte depuis l'application</h2>
-          <p>La suppression est disponible directement dans NovaBus, sans avoir à nous contacter :</p>
+          <p>La suppression est disponible directement dans NovaBus, sans avoir à nous contacter, quel que soit le type de compte.</p>
+
+          <h3>Compte passager</h3>
           <ol class="steps">
             <li>Ouvrez NovaBus et connectez-vous à votre compte.</li>
             <li>Allez dans l'onglet <strong>Profil</strong>.</li>
             <li>Touchez <strong>Mes données</strong>.</li>
             <li>Touchez <strong>Supprimer mon compte</strong>, puis confirmez.</li>
           </ol>
+          <p>Avant de supprimer, vous pouvez exporter vos données au format JSON depuis ce même écran.</p>
+
+          <h3>Compte chauffeur ou contrôleur</h3>
+          <p>Onglet <strong>Profil</strong>, puis <strong>Supprimer mon compte</strong> en bas de l'écran, et confirmez.</p>
+
+          <h3>Compte gestionnaire de compagnie</h3>
+          <p>Menu <strong>Paramètres</strong>, rubrique <strong>Compte</strong>, puis <strong>Supprimer le compte</strong>, et confirmez. Le bouton <strong>Supprimer mon compte</strong> est aussi proposé tant que la compagnie attend sa validation, ou si son compte est suspendu.</p>
+          <p>Si vous êtes le dernier gestionnaire actif de la compagnie, celle-ci est désactivée en même temps que votre compte. Les comptes chauffeur et contrôleur que vous avez créés restent distincts : chacun peut être supprimé par son titulaire. Pour confier la gestion à quelqu'un d'autre plutôt que de fermer la compagnie, contactez-nous avant de supprimer votre compte.</p>
 
           <div class="callout callout-warn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4.5M12 17.2h.01" /></svg>
             <div class="callout-body">
               <p class="callout-title">Cette action est irréversible.</p>
-              <p>Une fois confirmée, votre compte et vos données sont supprimés immédiatement et ne peuvent pas être restaurés.</p>
+              <p>Une fois confirmée, la suppression est immédiate : vous êtes déconnecté et le compte ne peut plus être utilisé ni restauré.</p>
             </div>
           </div>
-
-          <p>Avant de supprimer, vous pouvez exporter vos données au format JSON depuis ce même écran.</p>
         </section>
 
         <section id="par-email">
@@ -110,6 +118,7 @@
 
         <section id="donnees">
           <h2><span class="num">3</span>Données supprimées et données conservées</h2>
+          <p>Un compte passager sans aucune réservation ni code de parrainage est effacé entièrement. Dès qu'un compte a servi à une réservation, à une vente ou à un paiement, il est <strong>anonymisé</strong> : tout ce qui vous identifie est effacé, mais les pièces comptables restent, détachées de votre identité. C'est toujours le cas pour les comptes chauffeur, contrôleur et gestionnaire de compagnie.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -118,29 +127,53 @@
               <tbody>
                 <tr>
                   <td>Compte et identifiants de connexion</td>
-                  <td><span class="tag tag-del">Supprimés immédiatement</span></td>
+                  <td>
+                    <span class="tag tag-del">Supprimés immédiatement</span>
+                    <p class="cell-note">En cas d'anonymisation, l'adresse e-mail est remplacée, le mot de passe invalidé et l'accès bloqué définitivement.</p>
+                  </td>
                 </tr>
                 <tr>
-                  <td>Profil (nom, téléphone, e-mail)</td>
+                  <td>Profil (nom, téléphone, photo, préférences de notification)</td>
                   <td><span class="tag tag-del">Supprimé immédiatement</span></td>
                 </tr>
                 <tr>
-                  <td>Réservations et billets</td>
+                  <td>Notifications et jeton de notification push</td>
                   <td><span class="tag tag-del">Supprimés immédiatement</span></td>
                 </tr>
                 <tr>
-                  <td>Notifications</td>
-                  <td><span class="tag tag-del">Supprimées immédiatement</span></td>
+                  <td>Position GPS (comptes chauffeur et contrôleur uniquement)</td>
+                  <td><span class="tag tag-del">Supprimée immédiatement</span></td>
                 </tr>
                 <tr>
-                  <td>Positions GPS (comptes chauffeur et scanner uniquement)</td>
-                  <td><span class="tag tag-del">Supprimées immédiatement</span></td>
+                  <td>Réservations en attente de paiement</td>
+                  <td><span class="tag tag-del">Annulées immédiatement</span></td>
+                </tr>
+                <tr>
+                  <td>Réservations confirmées et billets</td>
+                  <td>
+                    <span class="tag tag-keep">Conservés, anonymisés</span>
+                    <p class="cell-note">Le nom et le téléphone du passager sont effacés ; le trajet, la place et le montant restent pour la comptabilité de la compagnie.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ventes en gare et paiements enregistrés par un chauffeur, un contrôleur ou un gestionnaire</td>
+                  <td>
+                    <span class="tag tag-keep">Conservés, anonymisés</span>
+                    <p class="cell-note">Ils appartiennent à la comptabilité de la compagnie et restent rattachés à un compte « Compte supprimé ».</p>
+                  </td>
                 </tr>
                 <tr>
                   <td>Écritures comptables liées aux paiements</td>
                   <td>
                     <span class="tag tag-keep">Conservées, anonymisées</span>
                     <p class="cell-note">Conservées de façon anonymisée pendant la durée légale de conservation applicable aux pièces comptables, sans lien avec votre identité.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Compagnie (compte gestionnaire uniquement)</td>
+                  <td>
+                    <span class="tag tag-keep">Désactivée</span>
+                    <p class="cell-note">Seulement si vous en étiez le dernier gestionnaire actif. Ses voyages, ventes et paiements passés restent enregistrés.</p>
                   </td>
                 </tr>
               </tbody>
@@ -150,7 +183,7 @@
           <div class="callout">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
             <div class="callout-body">
-              <p>Les données de localisation ne concernent que les comptes <strong>chauffeur</strong> et <strong>scanner</strong>, pendant un voyage actif. Les comptes passagers ne transmettent aucune position.</p>
+              <p>Les données de localisation ne concernent que les comptes <strong>chauffeur</strong> et <strong>contrôleur</strong>, pendant un voyage actif. Les comptes passagers ne transmettent aucune position.</p>
             </div>
           </div>
         </section>
